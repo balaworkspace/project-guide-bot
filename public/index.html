@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Project guide demo | Balamurugan S</title>
+<meta name="description" content="An embeddable AI guide that explains a project to its visitors, by Balamurugan S.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232b3fd1'/><path d='M8 10h16M8 16h16M8 22h9' stroke='white' stroke-width='3'/></svg>">
+<style>
+@font-face { font-family: Figtree; src: url(/fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: Gabarito; src: url(/fonts/gabarito.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root { --ink:#1c1638; --soft:#575070; --line:#dcd7e8; --blue:#2b3fd1; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.6 Figtree, system-ui, sans-serif; color: var(--ink); background: #fff; }
+main, footer { width: min(960px, 100% - 40px); margin-inline: auto; }
+main { padding: clamp(56px, 10vw, 104px) 0 72px; }
+h1, h2 { font-family: Gabarito, system-ui, sans-serif; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.05; letter-spacing: -.015em; max-width: 15ch; }
+h2 { margin-bottom: 14px; font-size: 28px; line-height: 1.2; }
+.lead { margin: 22px 0 0; max-width: 54ch; font-size: 20px; color: var(--soft); }
+section { margin-top: clamp(48px, 7vw, 76px); }
+p { max-width: 62ch; }
+nav { max-width: 560px; border-top: 1px solid var(--line); }
+nav a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+nav a:hover strong { text-decoration: underline; }
+nav strong { display: block; }
+nav span { color: var(--soft); }
+nav a[aria-current] strong { color: var(--blue); }
+nav a[aria-current] strong::after { content: " (open now)"; font-weight: 400; }
+ul { margin: 0; padding-left: 20px; } li { margin: 6px 0; }
+pre { margin: 0; padding: 18px 20px; overflow-x: auto; border-radius: 10px; background: #1c1638; color: #f3effc; font: 14px/1.6 ui-monospace, Consolas, monospace; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+footer { padding: 24px 0 96px; border-top: 1px solid var(--line); font-size: 15px; color: var(--soft); }
+</style>
+</head>
+<body>
+<main>
+  <h1>A guide that explains my projects</h1>
+  <p class="lead">Ask what a project does, how it works and how it could help you. Choose a project, then open the guide in the corner.</p>
+
+  <section>
+    <h2>Choose a project</h2>
+    <nav aria-label="Projects">
+      <a href="/?project=portfolio"><strong>All of my work</strong><span>Projects, skills and experience</span></a>
+      <a href="/?project=multimodal-rag"><strong>Multimodal RAG System</strong><span>Chat with your documents</span></a>
+      <a href="/?project=expense-tracker"><strong>Expense Tracker</strong><span>See where your money goes</span></a>
+    </nav>
+  </section>
+
+  <section>
+    <h2>Questions to try</h2>
+    <ul id="questions"></ul>
+  </section>
+
+  <section>
+    <h2>Add it to a site</h2>
+    <p>One line adds the guide to a page. Each project has its own info file, and the AI is told to answer only from that file.</p>
+    <pre tabindex="0"><code id="snippet"></code></pre>
+  </section>
+</main>
+<footer>Built by <a href="https://balaworkspace.github.io/Balamurugan-portfolio-/">Balamurugan S</a></footer>
+<script>
+const questions = {
+  portfolio: ["I need an app for my shop. What has he built that is similar?", "Has he worked with databases?", "அவர் என்ன AI projects செய்திருக்கிறார்?"],
+  "multimodal-rag": ["I have 200 pages of scanned notes. Would this help?", "What happens if the answer isn’t in my file?", "इसमें कौन सी फ़ाइलें अपलोड कर सकते हैं?"],
+  "expense-tracker": ["I always overspend on food. How could this help?", "Can I open my data in Excel?", "இதில் budget எப்படி அமைப்பது?"],
+};
+const wanted = new URLSearchParams(location.search).get("project");
+const project = Object.hasOwn(questions, wanted ?? "") ? wanted : "portfolio";
+
+document.querySelector(`nav a[href$="=${project}"]`).setAttribute("aria-current", "page");
+for (const question of questions[project]) {
+  document.getElementById("questions").append(Object.assign(document.createElement("li"), { textContent: question }));
+}
+document.getElementById("snippet").textContent =
+  `<script src="${location.origin}/widget.js" data-project="${project}" defer><\/script>`;
+
+const guide = Object.assign(document.createElement("script"), { src: "/widget.js" });
+guide.dataset.project = project;
+document.body.append(guide);
+</script>
+</body>
+</html>

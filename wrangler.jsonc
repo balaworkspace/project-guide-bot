@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "project-guide-bot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "ai": { "binding": "AI" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "project-guide-bot", "database_id": "dabe8bc2-bc46-4235-b09e-069c86aff863" }
+  ],
+  "vars": { "DAILY_LIMIT": "180", "VISITOR_DAILY_LIMIT": "20", "MAX_SILENCE_MS": "15000" },
+  "env": {
+    // Runs without a Cloudflare account: ready-made answers work, AI answers are off.
+    "local": {
+      "d1_databases": [
+        { "binding": "DB", "database_name": "project-guide-bot", "database_id": "00000000-0000-0000-0000-000000000000" }
+      ],
+      "vars": { "DAILY_LIMIT": "180", "VISITOR_DAILY_LIMIT": "20", "MAX_SILENCE_MS": "15000" }
+    }
+  }
+}

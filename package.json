@@ -1,0 +1,24 @@
+{
+  "name": "project-guide-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An embeddable AI guide that explains a project to its visitors, using only facts from one info file.",
+  "scripts": {
+    "dev": "npm run db:local && wrangler dev --env local",
+    "dev:ai": "npm run db:local && wrangler dev",
+    "db:local": "wrangler d1 migrations apply DB --local --env local && wrangler d1 migrations apply DB --local",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test",
+    "eval": "node evals/run.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261225.1",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
